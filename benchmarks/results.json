@@ -1,0 +1,232 @@
+{
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "system": "Linux",
+  "rows": [
+    {
+      "project": "Atlas Release",
+      "policy": "Baseline",
+      "slots": 0,
+      "target": 31.3,
+      "p90_mean": 32.426,
+      "p90_range": [
+        32.26,
+        32.57
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 7.59,
+      "search_ms": null
+    },
+    {
+      "project": "Atlas Release",
+      "policy": "Greedy",
+      "slots": 1,
+      "target": 31.3,
+      "p90_mean": 29.186,
+      "p90_range": [
+        29.0,
+        29.34
+      ],
+      "target_hits": 5,
+      "seeds": 5,
+      "simulation_ms_median": 7.49,
+      "search_ms": null
+    },
+    {
+      "project": "Atlas Release",
+      "policy": "Bounded search",
+      "slots": 1,
+      "target": 31.3,
+      "p90_mean": 29.186,
+      "p90_range": [
+        29.0,
+        29.34
+      ],
+      "target_hits": 5,
+      "seeds": 5,
+      "simulation_ms_median": 8.21,
+      "search_ms": 33.3
+    },
+    {
+      "project": "Synthetic release 13",
+      "policy": "Baseline",
+      "slots": 0,
+      "target": 42.3,
+      "p90_mean": 43.844,
+      "p90_range": [
+        43.48,
+        44.23
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 8.49,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 13",
+      "policy": "Greedy",
+      "slots": 1,
+      "target": 42.3,
+      "p90_mean": 43.844,
+      "p90_range": [
+        43.48,
+        44.23
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 9.52,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 13",
+      "policy": "Bounded search",
+      "slots": 0,
+      "target": 42.3,
+      "p90_mean": 43.844,
+      "p90_range": [
+        43.48,
+        44.23
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 8.05,
+      "search_ms": 81.13
+    },
+    {
+      "project": "Synthetic release 29",
+      "policy": "Baseline",
+      "slots": 0,
+      "target": 33.1,
+      "p90_mean": 34.282,
+      "p90_range": [
+        33.95,
+        34.44
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 9.73,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 29",
+      "policy": "Greedy",
+      "slots": 1,
+      "target": 33.1,
+      "p90_mean": 31.882,
+      "p90_range": [
+        31.72,
+        32.1
+      ],
+      "target_hits": 5,
+      "seeds": 5,
+      "simulation_ms_median": 8.36,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 29",
+      "policy": "Bounded search",
+      "slots": 1,
+      "target": 33.1,
+      "p90_mean": 31.882,
+      "p90_range": [
+        31.72,
+        32.1
+      ],
+      "target_hits": 5,
+      "seeds": 5,
+      "simulation_ms_median": 8.97,
+      "search_ms": 23.74
+    },
+    {
+      "project": "Synthetic release 37",
+      "policy": "Baseline",
+      "slots": 0,
+      "target": 48.3,
+      "p90_mean": 50.668,
+      "p90_range": [
+        50.36,
+        51.11
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 9.26,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 37",
+      "policy": "Greedy",
+      "slots": 1,
+      "target": 48.3,
+      "p90_mean": 47.852,
+      "p90_range": [
+        47.43,
+        48.31
+      ],
+      "target_hits": 4,
+      "seeds": 5,
+      "simulation_ms_median": 9.26,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 37",
+      "policy": "Bounded search",
+      "slots": 1,
+      "target": 48.3,
+      "p90_mean": 47.852,
+      "p90_range": [
+        47.43,
+        48.31
+      ],
+      "target_hits": 4,
+      "seeds": 5,
+      "simulation_ms_median": 7.71,
+      "search_ms": 23.65
+    },
+    {
+      "project": "Synthetic release 41",
+      "policy": "Baseline",
+      "slots": 0,
+      "target": 45.6,
+      "p90_mean": 47.002,
+      "p90_range": [
+        46.37,
+        47.47
+      ],
+      "target_hits": 0,
+      "seeds": 5,
+      "simulation_ms_median": 9.49,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 41",
+      "policy": "Greedy",
+      "slots": 1,
+      "target": 45.6,
+      "p90_mean": 37.756,
+      "p90_range": [
+        37.42,
+        37.98
+      ],
+      "target_hits": 5,
+      "seeds": 5,
+      "simulation_ms_median": 8.74,
+      "search_ms": null
+    },
+    {
+      "project": "Synthetic release 41",
+      "policy": "Bounded search",
+      "slots": 1,
+      "target": 45.6,
+      "p90_mean": 37.756,
+      "p90_range": [
+        37.42,
+        37.98
+      ],
+      "target_hits": 5,
+      "seeds": 5,
+      "simulation_ms_median": 9.04,
+      "search_ms": 25.96
+    }
+  ]
+}

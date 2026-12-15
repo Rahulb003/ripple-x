@@ -1,0 +1,23 @@
+name: Verify scheduling workspace
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python tests/verify_api.py
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m uvicorn app.server:app --port 3000 &
+          for i in {1..20}; do curl -fsS http://localhost:3000/health && break; sleep 1; done
+          python tests/browser_check.py
+          python tests/account_flow.py
+          python tests/research_browser.py
+          python tests/whatif_browser.py
+          python tests/tracking_browser.py
+          python tests/interface_audit.py
+          python tests/productivity_browser.py

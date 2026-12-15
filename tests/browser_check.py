@@ -1,0 +1,80 @@
+"""Run against an isolated running instance. Uses a fresh browser session."""
+import os, tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[1]
+base=os.getenv('RIPPLE_URL','http://127.0.0.1:3000')
+def run():
+    with sync_playwright() as pw:
+        options={'args':['--no-sandbox']}
+        if os.getenv('CHROMIUM_PATH'):options['executable_path']=os.environ['CHROMIUM_PATH']
+        browser=pw.chromium.launch(**options)
+        ctx=browser.new_context(viewport={'width':1440,'height':960})
+        p=ctx.new_page();errors=[]
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.goto(base)
+        expect(p.get_by_role('heading',name='Command Centre')).to_be_visible()
+        expect(p.locator('.metric-value').first).to_have_text('32')
+        p.get_by_role('button',name='Zoom in').click()
+        expect(p.locator('.zoom')).to_have_text('125%')
+        p.get_by_role('button',name='Fit graph').click()
+        p.get_by_role('button',name='Inspect Core platform',exact=True).click()
+        expect(p.get_by_role('dialog')).to_contain_text('Connected entities')
+        p.get_by_role('button',name='Close dialog').click()
+        p.locator('.risk-list button').first.click()
+        expect(p.get_by_role('dialog')).to_contain_text('person-days')
+        p.get_by_role('button',name='Test scenario').click()
+        expect(p.locator('#sim-mode')).to_have_value('capacity')
+        p.get_by_label('Scenario name').fill('Browser regression run')
+        p.locator('#simulation-form button[type=button]').count()
+        p.locator('#simulation-form .primary').click()
+        expect(p.locator('#modalTitle')).to_have_text('Browser regression run')
+        p.get_by_text('Inspect nominal schedule').click()
+        p.get_by_role('button',name='Play schedule').click()
+        expect(p.get_by_role('button',name='Pause schedule')).to_be_visible()
+        p.get_by_role('button',name='Pause schedule').click()
+        p.get_by_role('button',name='Compare run').click()
+        expect(p.get_by_role('heading',name='Scenario comparison')).to_be_visible()
+        p.get_by_role('button',name='Find intervention').click()
+        p.get_by_role('button',name='Search interventions').click()
+        expect(p.get_by_role('dialog')).to_contain_text('common seed')
+        p.get_by_role('button',name='Close dialog').click()
+        p.keyboard.press('Control+k');p.get_by_role('textbox').fill('API gateway')
+        p.locator('#search-results button').first.click()
+        expect(p.get_by_role('dialog')).to_contain_text('Uncertainty assumption')
+        p.keyboard.press('Escape')
+        p.get_by_role('link',name='Data Hub',exact=True).click()
+        p.locator('#file-import').set_input_files(str(ROOT/'datasets/atlas.json'))
+        p.get_by_role('dialog').get_by_role('button',name='Import environment').click()
+        expect(p.get_by_role('heading',name='Reality Studio')).to_be_visible()
+        p.get_by_role('button',name='Edit environment').click()
+        p.get_by_label('Environment name').fill('Browser test model')
+        p.get_by_role('button',name='Save model').click()
+        expect(p.locator('main')).to_contain_text('Browser test model')
+        p.get_by_role('button',name='Model history').click()
+        p.locator('dialog .compact-list button').last.click()
+        p.get_by_role('button',name='Fork this revision').click()
+        expect(p.locator('main')).to_contain_text('Atlas Release · fork')
+        p.get_by_role('button',name='Settings',exact=True).click()
+        p.get_by_role('button',name='Light',exact=True).click()
+        assert p.locator('html').evaluate("e=>e.classList.contains('light')")
+        p.get_by_role('button',name='Dark',exact=True).click()
+        p.get_by_role('button',name='Close dialog').click()
+        p.get_by_role('button',name='Documentation').click()
+        with p.expect_download() as dl:p.get_by_role('link',name='Source & research').click()
+        assert dl.value.suggested_filename=='ripple-x.zip'
+        p.keyboard.press('Escape')
+        p.goto(base+'/about.html')
+        expect(p.locator('#demo-value')).not_to_have_text('Loading…')
+        p.locator('#demo-slots').fill('2');expect(p.locator('#demo-label')).to_contain_text('3 QA slots')
+        for width in [390,768,1280]:
+            p.set_viewport_size({'width':width,'height':845})
+            p.goto(base+'/#centre');expect(p.get_by_role('heading',name='Command Centre')).to_be_visible()
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),width
+            if width==390:
+                p.get_by_role('button',name='Open navigation').click()
+                p.get_by_role('link',name='Knowledge Graph',exact=True).click()
+                expect(p.get_by_role('heading',name='Knowledge Graph')).to_be_visible()
+        assert not errors,errors
+        browser.close()
+if __name__=='__main__':run();print('Browser workflow and responsive checks passed.')

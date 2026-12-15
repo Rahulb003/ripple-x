@@ -1,0 +1,28 @@
+services:
+  app:
+    build: ..
+    restart: unless-stopped
+    volumes:
+      - projects:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    cpus: 2
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      RIPPLE_DOMAIN: ${RIPPLE_DOMAIN:?set the authorized deployment hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  projects:
+  certificates:

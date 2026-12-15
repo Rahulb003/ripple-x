@@ -1,0 +1,58 @@
+"""Track a two-task passport from an active checkpoint to a closed evidence record."""
+import os
+from playwright.sync_api import sync_playwright,expect
+
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':1365,'height':900})
+    p=ctx.new_page();errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    root=os.getenv('RIPPLE_URL','http://127.0.0.1:3000')
+    p.goto(root);p.get_by_role('heading',name='Command Centre').wait_for()
+    p.get_by_role('link',name='Data Hub',exact=True).click()
+    p.get_by_role('button',name='Paste JSON').click()
+    import json
+    model=dict(name='Delivery browser fixture',deadline=7,resources=[dict(id='team',name='Engineering',capacity=1)],tasks=[
+      dict(id='design',name='Design',team='team',days=2,uncertainty=0),dict(id='build',name='Build',team='team',days=3,uncertainty=0,depends=['design'])])
+    p.get_by_label('Project document').fill(json.dumps(model))
+    p.get_by_role('button',name='Review import').click()
+    p.get_by_role('dialog').get_by_role('button',name='Import environment').click()
+    p.get_by_role('heading',name='Reality Studio').wait_for()
+    p.get_by_role('link',name='Command Centre',exact=True).click()
+    p.get_by_role('button',name='Run simulation',exact=True).click()
+    p.locator('#simulation-form .primary').click()
+    p.get_by_role('button',name='Track delivery').click()
+    p.get_by_role('button',name='Record first checkpoint').click()
+    def edit(task,state,start,end):
+        row=p.locator('[data-task="'+task+'"]');row.locator('select').select_option(state)
+        row.locator('[name=start]').fill(start);row.locator('[name=end]').fill(end)
+    p.get_by_label('Checkpoint day').fill('4');edit('design','Completed','0','3');edit('build','In progress','3','4')
+    p.get_by_label('Checkpoint note').fill('Integration estimate revised')
+    p.get_by_role('button',name='Save checkpoint').click()
+    expect(p.locator('.delivery-day')).to_have_text('Day 4')
+    expect(p.locator('.delivery-stats strong').first).to_have_text('8 d')
+    p.get_by_role('button', name='Checkpoint 1', exact=True).click()
+    dialog=p.get_by_role('dialog')
+    expect(dialog).to_contain_text('In progress · started day 3 · 4 d remaining')
+    expect(dialog).to_contain_text('from day 5 to day 8')
+    dialog.get_by_role('button', name='Close dialog').click()
+    p.reload();expect(p.locator('.delivery-day')).to_have_text('Day 4')
+    p.get_by_label('Filter task state').select_option('In progress')
+    expect(p.locator('#delivery-rows tr')).to_have_count(1)
+    p.set_viewport_size({'width':390,'height':844})
+    p.get_by_role('button',name='Update checkpoint').click()
+    p.get_by_label('Checkpoint day').fill('9');edit('build','Completed','3','9')
+    p.get_by_role('button',name='Save checkpoint').click()
+    p.get_by_role('button',name='Record final outcome').click()
+    p.locator('[name=origin]').select_option('synthetic')
+    p.get_by_label('Completion date').fill('2026-01-01')
+    p.get_by_label('Evidence source').fill('Automated delivery fixture')
+    p.get_by_role('button',name='Close and record outcome').click()
+    expect(p.locator('.tracker-view')).to_contain_text('Actual finish on day 9')
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    p.get_by_role('link',name='Open evidence library').click()
+    expect(p.locator('#evidence-origin')).to_have_value('synthetic')
+    expect(p.locator('#lab-content')).to_contain_text('Automated delivery fixture')
+    assert not errors,errors
+    b.close()
+    print('Delivery tracker desktop, mobile, persistence, reforecast and outcome flow passed.')

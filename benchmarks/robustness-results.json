@@ -1,0 +1,162 @@
+{
+  "model": "Atlas Release",
+  "selection_seed": 42,
+  "training_trials": 128,
+  "evaluation_trials": 256,
+  "config": {
+    "kind": "policies",
+    "task": "gateway",
+    "team": "qa",
+    "seed": 42,
+    "delay": 4.0,
+    "outage": 3.0,
+    "slots": 1,
+    "slot_cost": 1,
+    "delay_cost": 2,
+    "measure_cost": 0.15,
+    "rollback": 0.5,
+    "delivery_weight": 0.5
+  },
+  "evaluations": [
+    {
+      "seed": 149,
+      "policy": "No intervention",
+      "action": "Baseline",
+      "p90_days": 35.425,
+      "tail_loss_units": 9.821
+    },
+    {
+      "seed": 149,
+      "policy": "Load heuristic",
+      "action": "QA team +1",
+      "p90_days": 32.415,
+      "tail_loss_units": 4.518
+    },
+    {
+      "seed": 149,
+      "policy": "Nominal search",
+      "action": "QA team +1",
+      "p90_days": 32.415,
+      "tail_loss_units": 4.518
+    },
+    {
+      "seed": 149,
+      "policy": "RIFT tail search",
+      "action": "QA team +2",
+      "p90_days": 31.495,
+      "tail_loss_units": 3.591
+    },
+    {
+      "seed": 263,
+      "policy": "No intervention",
+      "action": "Baseline",
+      "p90_days": 35.682,
+      "tail_loss_units": 10.679
+    },
+    {
+      "seed": 263,
+      "policy": "Load heuristic",
+      "action": "QA team +1",
+      "p90_days": 32.724,
+      "tail_loss_units": 5.59
+    },
+    {
+      "seed": 263,
+      "policy": "Nominal search",
+      "action": "QA team +1",
+      "p90_days": 32.724,
+      "tail_loss_units": 5.59
+    },
+    {
+      "seed": 263,
+      "policy": "RIFT tail search",
+      "action": "QA team +2",
+      "p90_days": 31.737,
+      "tail_loss_units": 4.421
+    },
+    {
+      "seed": 379,
+      "policy": "No intervention",
+      "action": "Baseline",
+      "p90_days": 35.413,
+      "tail_loss_units": 10.196
+    },
+    {
+      "seed": 379,
+      "policy": "Load heuristic",
+      "action": "QA team +1",
+      "p90_days": 32.547,
+      "tail_loss_units": 5.154
+    },
+    {
+      "seed": 379,
+      "policy": "Nominal search",
+      "action": "QA team +1",
+      "p90_days": 32.547,
+      "tail_loss_units": 5.154
+    },
+    {
+      "seed": 379,
+      "policy": "RIFT tail search",
+      "action": "QA team +2",
+      "p90_days": 31.622,
+      "tail_loss_units": 3.984
+    },
+    {
+      "seed": 487,
+      "policy": "No intervention",
+      "action": "Baseline",
+      "p90_days": 35.579,
+      "tail_loss_units": 9.827
+    },
+    {
+      "seed": 487,
+      "policy": "Load heuristic",
+      "action": "QA team +1",
+      "p90_days": 32.355,
+      "tail_loss_units": 4.868
+    },
+    {
+      "seed": 487,
+      "policy": "Nominal search",
+      "action": "QA team +1",
+      "p90_days": 32.355,
+      "tail_loss_units": 4.868
+    },
+    {
+      "seed": 487,
+      "policy": "RIFT tail search",
+      "action": "QA team +2",
+      "p90_days": 31.533,
+      "tail_loss_units": 3.781
+    },
+    {
+      "seed": 593,
+      "policy": "No intervention",
+      "action": "Baseline",
+      "p90_days": 35.501,
+      "tail_loss_units": 9.725
+    },
+    {
+      "seed": 593,
+      "policy": "Load heuristic",
+      "action": "QA team +1",
+      "p90_days": 32.337,
+      "tail_loss_units": 4.585
+    },
+    {
+      "seed": 593,
+      "policy": "Nominal search",
+      "action": "QA team +1",
+      "p90_days": 32.337,
+      "tail_loss_units": 4.585
+    },
+    {
+      "seed": 593,
+      "policy": "RIFT tail search",
+      "action": "QA team +2",
+      "p90_days": 31.366,
+      "tail_loss_units": 3.697
+    }
+  ]
+}

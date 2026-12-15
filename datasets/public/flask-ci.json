@@ -1,0 +1,107 @@
+{
+  "repository": "pallets/flask",
+  "workflow": "Tests",
+  "workflow_id": 1367898,
+  "source": "https://github.com/pallets/flask/actions/workflows/tests.yaml",
+  "metric": "Wall-clock seconds between the first successful job start and last successful job completion of each successful first-attempt main-branch push run.",
+  "runs": [
+    {
+      "id": 22190977462,
+      "start": "2026-02-19T16:42:42Z",
+      "finish": "2026-02-19T16:43:52Z",
+      "jobs": 12,
+      "elapsed_seconds": 70.0
+    },
+    {
+      "id": 22210714001,
+      "start": "2026-02-20T04:00:39Z",
+      "finish": "2026-02-20T04:01:22Z",
+      "jobs": 12,
+      "elapsed_seconds": 43.0
+    },
+    {
+      "id": 23493206076,
+      "start": "2026-03-24T13:56:04Z",
+      "finish": "2026-03-24T13:56:49Z",
+      "jobs": 12,
+      "elapsed_seconds": 45.0
+    },
+    {
+      "id": 24008842562,
+      "start": "2026-04-05T19:32:24Z",
+      "finish": "2026-04-05T19:32:56Z",
+      "jobs": 12,
+      "elapsed_seconds": 32.0
+    },
+    {
+      "id": 31443531289,
+      "start": "2026-08-10T23:45:10Z",
+      "finish": "2026-08-10T23:45:46Z",
+      "jobs": 13,
+      "elapsed_seconds": 36.0
+    },
+    {
+      "id": 31529340164,
+      "start": "2026-08-11T19:44:07Z",
+      "finish": "2026-08-11T19:44:38Z",
+      "jobs": 13,
+      "elapsed_seconds": 31.0
+    },
+    {
+      "id": 31529728082,
+      "start": "2026-08-11T19:48:46Z",
+      "finish": "2026-08-11T19:49:24Z",
+      "jobs": 13,
+      "elapsed_seconds": 38.0
+    },
+    {
+      "id": 31530366888,
+      "start": "2026-08-11T19:56:17Z",
+      "finish": "2026-08-11T19:56:46Z",
+      "jobs": 13,
+      "elapsed_seconds": 29.0
+    },
+    {
+      "id": 31532319231,
+      "start": "2026-08-11T20:19:19Z",
+      "finish": "2026-08-11T20:19:54Z",
+      "jobs": 13,
+      "elapsed_seconds": 35.0
+    },
+    {
+      "id": 31542886842,
+      "start": "2026-08-11T22:32:59Z",
+      "finish": "2026-08-11T22:33:34Z",
+      "jobs": 13,
+      "elapsed_seconds": 35.0
+    },
+    {
+      "id": 31965051447,
+      "start": "2026-08-16T18:35:40Z",
+      "finish": "2026-08-16T18:36:22Z",
+      "jobs": 13,
+      "elapsed_seconds": 42.0
+    },
+    {
+      "id": 37633458715,
+      "start": "2026-10-07T14:03:03Z",
+      "finish": "2026-10-07T14:03:37Z",
+      "jobs": 12,
+      "elapsed_seconds": 34.0
+    },
+    {
+      "id": 41074491877,
+      "start": "2026-10-30T14:45:46Z",
+      "finish": "2026-10-30T14:46:22Z",
+      "jobs": 12,
+      "elapsed_seconds": 36.0
+    },
+    {
+      "id": 41077465744,
+      "start": "2026-10-30T15:05:27Z",
+      "finish": "2026-10-30T15:06:08Z",
+      "jobs": 12,
+      "elapsed_seconds": 41.0
+    }
+  ]
+}

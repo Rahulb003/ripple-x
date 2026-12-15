@@ -1,0 +1,309 @@
+{
+  "name": "Atlas Release",
+  "source": "Synthetic release fixture",
+  "deadline": 31,
+  "resources": [
+    {
+      "id": "platform",
+      "name": "Platform team",
+      "capacity": 2
+    },
+    {
+      "id": "design",
+      "name": "Design team",
+      "capacity": 1
+    },
+    {
+      "id": "api",
+      "name": "API team",
+      "capacity": 1
+    },
+    {
+      "id": "qa",
+      "name": "QA team",
+      "capacity": 1
+    },
+    {
+      "id": "ops",
+      "name": "Operations",
+      "capacity": 1
+    }
+  ],
+  "tasks": [
+    {
+      "id": "scope",
+      "name": "Project scope",
+      "team": "design",
+      "days": 1,
+      "depends": [],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "schema",
+      "name": "Schema design",
+      "team": "platform",
+      "days": 2,
+      "depends": [
+        "scope"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "design-kit",
+      "name": "Design system",
+      "team": "design",
+      "days": 2,
+      "depends": [
+        "scope"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "infra",
+      "name": "Cloud setup",
+      "team": "ops",
+      "days": 2,
+      "depends": [
+        "scope"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "spec",
+      "name": "API contract",
+      "team": "api",
+      "days": 2,
+      "depends": [
+        "scope"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "tokens",
+      "name": "Design tokens",
+      "team": "design",
+      "days": 1,
+      "depends": [
+        "design-kit"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "db",
+      "name": "Storage layer",
+      "team": "platform",
+      "days": 2,
+      "depends": [
+        "schema"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "auth",
+      "name": "Auth service",
+      "team": "api",
+      "days": 3,
+      "depends": [
+        "spec"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "cache",
+      "name": "Cache layer",
+      "team": "platform",
+      "days": 2,
+      "depends": [
+        "schema"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "shell",
+      "name": "Client shell",
+      "team": "design",
+      "days": 2,
+      "depends": [
+        "tokens"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "core",
+      "name": "Core platform",
+      "team": "platform",
+      "days": 5,
+      "depends": [
+        "auth",
+        "db",
+        "infra",
+        "cache"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "gateway",
+      "name": "API gateway",
+      "team": "api",
+      "days": 4,
+      "depends": [
+        "core",
+        "spec"
+      ],
+      "uncertainty": 0.55,
+      "kind": "task"
+    },
+    {
+      "id": "events",
+      "name": "Event stream",
+      "team": "platform",
+      "days": 3,
+      "depends": [
+        "core"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "reviews",
+      "name": "Design review",
+      "team": "design",
+      "days": 1,
+      "depends": [
+        "shell",
+        "core"
+      ],
+      "uncertainty": 0.2,
+      "kind": "milestone"
+    },
+    {
+      "id": "routes",
+      "name": "Route handlers",
+      "team": "api",
+      "days": 3,
+      "depends": [
+        "gateway"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "sync",
+      "name": "Data sync",
+      "team": "platform",
+      "days": 3,
+      "depends": [
+        "events",
+        "gateway"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "integration",
+      "name": "Integration",
+      "team": "qa",
+      "days": 5,
+      "depends": [
+        "core",
+        "shell"
+      ],
+      "uncertainty": 0.4,
+      "kind": "task"
+    },
+    {
+      "id": "contract",
+      "name": "Contract tests",
+      "team": "qa",
+      "days": 3,
+      "depends": [
+        "routes",
+        "integration"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "e2e",
+      "name": "End-to-end QA",
+      "team": "qa",
+      "days": 4,
+      "depends": [
+        "sync",
+        "integration"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "perf",
+      "name": "Load testing",
+      "team": "qa",
+      "days": 4,
+      "depends": [
+        "gateway",
+        "integration"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "fixes",
+      "name": "Release fixes",
+      "team": "api",
+      "days": 2,
+      "depends": [
+        "contract",
+        "e2e"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "staging",
+      "name": "Staging build",
+      "team": "ops",
+      "days": 2,
+      "depends": [
+        "reviews",
+        "perf"
+      ],
+      "uncertainty": 0.2,
+      "kind": "task"
+    },
+    {
+      "id": "audit",
+      "name": "Release review",
+      "team": "ops",
+      "days": 1,
+      "depends": [
+        "staging",
+        "fixes"
+      ],
+      "uncertainty": 0.2,
+      "kind": "milestone"
+    },
+    {
+      "id": "release",
+      "name": "Release gate",
+      "team": "ops",
+      "days": 1,
+      "depends": [
+        "audit"
+      ],
+      "uncertainty": 0.2,
+      "kind": "milestone"
+    }
+  ]
+}
