@@ -85,6 +85,7 @@ with sync_playwright() as pw:
     go('delivery');click('Update checkpoint');label('Checkpoint day').fill('12');edit('task-2','Completed','3','12');click('Save checkpoint')
     click('Record final outcome');dialog().locator('[name=origin]').select_option('observed')
     label('Completion date').fill('2026-01-01');label('Evidence source').fill('Timed release fixture');click('Close and record outcome')
+    expect(p.locator('.tracker-view')).to_contain_text('Actual finish on day 12')
     go('accuracy');expect(p.locator('#accuracy')).to_contain_text('2026-01')
     for route in ('accuracy','today','whatif','data'):
         p.set_viewport_size(dict(width=320,height=850));go(route);p.locator('h1').wait_for()
